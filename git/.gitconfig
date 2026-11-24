@@ -29,3 +29,6 @@
 [alias]
 	symboldiff = "!~/.agents/skills/symboldiff/scripts/symboldiff.mjs"
 	sdiff = "!~/.agents/skills/symboldiff/scripts/symboldiff.mjs"
+
+[include]
+	path = ~/.gitconfig.local
