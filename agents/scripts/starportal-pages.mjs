@@ -528,7 +528,7 @@ export function renderProjectPageHtml(projectName, items = []) {
 <body>
   <div class="wrapper">
     <div class="top-bar">
-      <a href="/" class="back-link">← portal</a>
+      <a href="/" class="back-link">← StarPortal</a>
       <span style="font-family: var(--font-mono); font-size: 12px; color: var(--text-muted);">${projectName}</span>
     </div>
 
@@ -983,7 +983,7 @@ export function renderTasksPageHtml(items = []) {
     <div style="margin-bottom: 20px; display: flex; gap: 10px; align-items: center;">
       <a href="/" style="display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; color: var(--text-muted); padding: 6px 10px; font-size: 12px; text-decoration: none; transition: all 0.15s ease;">
         <span>←</span>
-        <span>Portal</span>
+        <span>StarPortal</span>
       </a>
     </div>
 

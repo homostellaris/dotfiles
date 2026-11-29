@@ -1873,9 +1873,12 @@ export class BuildOrchestrator {
   publishTaskDashboard(status: string = "PLAN REVIEW", symboldiffPath?: string): string {
     if (!this.spec || !this.state) return "";
 
-    const shareBin = findExecutable("share", [
+    const shareBin = findExecutable("starportal", [
+      path.join(os.homedir(), ".local", "bin", "starportal"),
       path.join(os.homedir(), ".local", "bin", "share"),
+      path.join(os.homedir(), "bin", "starportal"),
       path.join(os.homedir(), "bin", "share"),
+      findExecutable("share") || "",
       findExecutable("host-report") || "",
     ]);
     const dashboardUrl = `${getTailscaleBaseUrl()}/${this.spec.identifier}/`;
@@ -1919,9 +1922,12 @@ export class BuildOrchestrator {
   }
 
   publishTailscaleReport(reportPath: string, slug: string): void {
-    const shareBin = findExecutable("share", [
+    const shareBin = findExecutable("starportal", [
+      path.join(os.homedir(), ".local", "bin", "starportal"),
       path.join(os.homedir(), ".local", "bin", "share"),
+      path.join(os.homedir(), "bin", "starportal"),
       path.join(os.homedir(), "bin", "share"),
+      findExecutable("share") || "",
       findExecutable("host-report") || "",
     ]);
     if (shareBin && fs.existsSync(shareBin)) {

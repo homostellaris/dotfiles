@@ -3,9 +3,9 @@ name: share
 description: Share HTML reports, visualizers, visual plans, and multi-file task dashboards on your private Tailscale network using the Shadcn house style.
 ---
 
-# Share Skill: Tailscale Artifact & Dashboard Sharing
+# StarPortal (Share Skill): Tailscale Artifact & Dashboard Sharing
 
-Use this skill when you need to publish standalone HTML reports, visual plans, symbol diffs, UI prototypes, or multi-file task dashboards for review on mobile (WhatsApp) or desktop over your private Tailnet (`https://panther.tail29c7da.ts.net/`).
+Use this skill when you need to publish standalone HTML reports, visual plans, symbol diffs, UI prototypes, or multi-file task dashboards for review on mobile (WhatsApp) or desktop over your private Tailnet (`https://omarchy.tail29c7da.ts.net/`).
 
 > [!IMPORTANT]
 > **Strict Boundary & Project Independence**:
@@ -18,7 +18,7 @@ Use this skill when you need to publish standalone HTML reports, visual plans, s
 
 ## 1. CLI Commands
 
-The `share` command is globally installed in `~/.local/bin/share` (with aliases `host-report` and `serve-report`).
+The `starportal` command (also aliased as `share`, `host-report`, and `serve-report`) is globally installed in `~/.local/bin/starportal`.
 
 ### A. Sharing a Single File
 ```bash

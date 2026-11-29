@@ -7,7 +7,7 @@ import os from 'node:os';
 import { execSync } from 'node:child_process';
 import net from 'node:net';
 import { readActiveBuildStates } from './build-state.mjs';
-import { renderProjectPageHtml, renderTasksPageHtml } from './portal-pages.mjs';
+import { renderProjectPageHtml, renderTasksPageHtml } from './starportal-pages.mjs';
 
 const PORT = 8787;
 const HOST = '127.0.0.1';
@@ -334,6 +334,6 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`Tailscale Share Server listening on http://${HOST}:${PORT}`);
+  console.log(`StarPortal Server listening on http://${HOST}:${PORT}`);
   console.log(`Serving directory: ${ROOT_DIR}`);
 });

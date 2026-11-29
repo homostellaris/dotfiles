@@ -1,6 +1,6 @@
 /**
  * Standalone Client Application for SymbolDiff Visualizer.
- * Supports dynamic serving via share-server (/assets/symboldiff-app.js)
+ * Supports dynamic serving via starportal-server (/assets/symboldiff-app.js)
  * and offline inlined execution.
  */
 

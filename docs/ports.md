@@ -34,7 +34,7 @@ Each project is assigned a dedicated 100-port block:
 
 3. **Central Port Registry**:
    - Active worktree allocations are recorded in `~/.local/share/agent-builds/ports.json`.
-   - Read by `share-server.mjs` to surface live dev server links on the Tailscale web portal (`https://omarchy.tail29c7da.ts.net/starfocus/`).
+   - Read by `starportal-server.mjs` to surface live dev server links on the StarPortal web portal (`https://omarchy.tail29c7da.ts.net/starfocus/`).
 
 ---
 

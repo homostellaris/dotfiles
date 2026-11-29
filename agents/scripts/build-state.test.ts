@@ -7,7 +7,7 @@ import {
   formatBuildStageLabel,
   readActiveBuildStates,
 } from "./build-state.mjs";
-import { renderProjectPageHtml, renderTasksPageHtml } from "./portal-pages.mjs";
+import { renderProjectPageHtml, renderTasksPageHtml } from "./starportal-pages.mjs";
 
 describe("build-state shared reader", () => {
   it("reads active builds, skips ports.json and completed builds, and resolves dashboard href", () => {

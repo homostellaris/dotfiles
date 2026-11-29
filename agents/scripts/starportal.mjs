@@ -706,7 +706,7 @@ function generateTaskDashboardHtml(meta) {
 
   <main class="task-page-shell">
 
-    <a href="/" class="task-nav-back">← Portal</a>
+    <a href="/" class="task-nav-back">← StarPortal</a>
 
     <div class="task-header">
       <h1>${title}</h1>
@@ -855,7 +855,7 @@ function generatePortalHtml() {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Homo Stellaris</title>
+  <title>StarPortal</title>
   
   <!-- PWA Manifest & Meta Tags -->
   <link rel="manifest" href="/manifest.webmanifest">
@@ -863,7 +863,7 @@ function generatePortalHtml() {
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Portal">
+  <meta name="apple-mobile-web-app-title" content="StarPortal">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="shortcut icon" href="/favicon.ico">
@@ -1187,9 +1187,9 @@ function updateIndexHtml() {
   }
 
   const manifest = {
-    name: "Homo Stellaris Portal",
-    short_name: "Portal",
-    description: "Tailscale workspace portal for Homo Stellaris",
+    name: "StarPortal",
+    short_name: "StarPortal",
+    description: "StarPortal — Tailscale workspace portal for Homo Stellaris",
     start_url: "/",
     scope: "/",
     display: "standalone",
@@ -1223,8 +1223,8 @@ function updateIndexHtml() {
   fs.writeFileSync(path.join(REPORTS_DIR, 'manifest.webmanifest'), manifestStr, 'utf-8');
   fs.writeFileSync(path.join(REPORTS_DIR, 'manifest.json'), manifestStr, 'utf-8');
 
-  const swCode = `// Service Worker for Homo Stellaris Portal PWA
-const CACHE_NAME = 'portal-v3';
+  const swCode = `// Service Worker for StarPortal PWA
+const CACHE_NAME = 'starportal-v1';
 const PRECACHE = [
   '/',
   '/index.html',
@@ -1351,7 +1351,7 @@ function hostTaskDashboard(args) {
   console.log(`Folder:    ${taskDir}`);
   console.log(`Dashboard: ${dashboardUrl}`);
   console.log(`Tasks Hub: ${magicDns ? `${magicDns}/tasks/` : 'http://localhost:8787/tasks/'}`);
-  console.log(`Portal:    ${magicDns ? `${magicDns}/` : 'http://localhost:8787/'}\n`);
+  console.log(`StarPortal: ${magicDns ? `${magicDns}/` : 'http://localhost:8787/'}\n`);
 
   return dashboardUrl;
 }
@@ -1402,9 +1402,9 @@ ALIASES:
     const rootUrl = magicDns ? `${magicDns}/` : (ip ? `http://${ip}:8787/` : `http://localhost:8787/`);
     const tasksUrl = magicDns ? `${magicDns}/tasks/` : (ip ? `http://${ip}:8787/tasks/` : `http://localhost:8787/tasks/`);
     const zachUrl = magicDns ? `${magicDns}/zach/` : (ip ? `http://${ip}:8787/zach/` : `http://localhost:8787/zach/`);
-    console.log(`\nTailscale Share Hub Status:`);
+    console.log(`\nStarPortal Status:`);
     console.log(`Location:   ${REPORTS_DIR}`);
-    console.log(`Portal:     ${rootUrl}`);
+    console.log(`StarPortal: ${rootUrl}`);
     console.log(`Tasks:      ${tasksUrl}`);
     console.log(`Zach:       ${zachUrl}`);
     if (magicDns) console.log(`MagicDNS:   ${magicDns}`);
@@ -1438,7 +1438,7 @@ ALIASES:
   console.log(`Saved to:   ${destFile}`);
   console.log(`Phone / Remote URL: ${phoneUrl}`);
   console.log(`Tasks Hub:          ${tasksUrl}`);
-  console.log(`Portal:             ${portalUrl}`);
+  console.log(`StarPortal:         ${portalUrl}`);
   console.log(`Local:              file://${destFile}\n`);
 
   if (args.includes('--open')) {

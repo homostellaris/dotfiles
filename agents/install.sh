@@ -79,11 +79,13 @@ mkdir -p "$HOME/.local/bin"
 ln -nsf "$DIR/scripts/build.ts" "$HOME/.local/bin/build"
 chmod +x "$DIR/scripts/build.ts"
 
-ln -nsf "$DIR/scripts/share.mjs" "$HOME/.local/bin/share"
-ln -nsf "$DIR/scripts/share.mjs" "$HOME/.local/bin/host-report"
-ln -nsf "$DIR/scripts/share.mjs" "$HOME/.local/bin/serve-report"
-ln -nsf "$DIR/scripts/share-server.mjs" "$HOME/.local/bin/share-server.mjs"
-chmod +x "$DIR/scripts/share.mjs" "$DIR/scripts/share-server.mjs"
+ln -nsf "$DIR/scripts/starportal.mjs" "$HOME/.local/bin/starportal"
+ln -nsf "$DIR/scripts/starportal.mjs" "$HOME/.local/bin/share"
+ln -nsf "$DIR/scripts/starportal.mjs" "$HOME/.local/bin/host-report"
+ln -nsf "$DIR/scripts/starportal.mjs" "$HOME/.local/bin/serve-report"
+ln -nsf "$DIR/scripts/starportal-server.mjs" "$HOME/.local/bin/starportal-server.mjs"
+rm -f "$HOME/.local/bin/share-server.mjs"
+chmod +x "$DIR/scripts/starportal.mjs" "$DIR/scripts/starportal-server.mjs"
 # Determine share target directory (XDG_PUBLICSHARE_DIR or ~/Public)
 SHARE_TARGET="${XDG_PUBLICSHARE_DIR:-$HOME/Public}"
 [ "$SHARE_TARGET" = "$HOME/" ] && SHARE_TARGET="$HOME/Public"
@@ -95,5 +97,5 @@ cp "$DIR/styles/house-style.css" "$SHARE_TARGET/_style/house-style.css"
 cp "$DIR/styles/house-style.js" "$SHARE_TARGET/_style/house-style.js"
 [ -f "$DIR/styles/symboldiff.css" ] && cp "$DIR/styles/symboldiff.css" "$SHARE_TARGET/_style/symboldiff.css" || true
 
-# Refresh Portal and Tasks Dashboard
-node "$DIR/scripts/share.mjs" --refresh >/dev/null 2>&1 || true
+# Refresh StarPortal and Tasks Dashboard
+node "$DIR/scripts/starportal.mjs" --refresh >/dev/null 2>&1 || true
