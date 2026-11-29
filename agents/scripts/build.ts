@@ -2023,6 +2023,10 @@ export function listBuildsSnapshot(includeAll: boolean = false): BuildListEntry[
         fs.readFileSync(path.join(STATE_DIRECTORY, stateFile), "utf-8")
       ) as BuildState;
 
+      if (!stateData || !stateData.spec_id) {
+        continue;
+      }
+
       if (!includeAll && (stateData.deployed || stateData.stage === "COMPLETED")) {
         continue;
       }

@@ -6,6 +6,8 @@ import path from 'node:path';
 import os from 'node:os';
 import { execSync } from 'node:child_process';
 import net from 'node:net';
+import { readActiveBuildStates } from './build-state.mjs';
+import { renderProjectPageHtml, renderTasksPageHtml } from './portal-pages.mjs';
 
 const PORT = 8787;
 const HOST = '127.0.0.1';
@@ -194,6 +196,57 @@ const server = http.createServer(async (req, res) => {
 
   if (reqPath === '/api/dev-servers') {
     await handleDevServersApi(req, res);
+    return;
+  }
+
+  if (reqPath === '/api/builds') {
+    const requestUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+    const projectFilter = requestUrl.searchParams.get('project');
+    const allBuilds = readActiveBuildStates({ reportsDirectory: ROOT_DIR });
+    const builds = projectFilter ? allBuilds.filter((entry) => entry.project === projectFilter) : allBuilds;
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Access-Control-Allow-Origin': '*',
+      'Cache-Control': 'no-cache, no-store, must-revalidate',
+    });
+    res.end(JSON.stringify({ builds, timestamp: Date.now() }, null, 2));
+    return;
+  }
+
+  if (reqPath === '/tasks' || reqPath === '/tasks/') {
+    if (reqPath === '/tasks') {
+      res.writeHead(301, { Location: '/tasks/' });
+      res.end();
+      return;
+    }
+    const builds = readActiveBuildStates({ reportsDirectory: ROOT_DIR });
+    res.writeHead(200, {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-cache, no-store, must-revalidate',
+      Pragma: 'no-cache',
+      Expires: '0',
+    });
+    res.end(renderTasksPageHtml(builds));
+    return;
+  }
+
+  if (reqPath === '/starfocus' || reqPath === '/starfocus/' || reqPath === '/banerry' || reqPath === '/banerry/') {
+    if (!reqPath.endsWith('/')) {
+      res.writeHead(301, { Location: `${reqPath}/` });
+      res.end();
+      return;
+    }
+    const projectName = reqPath.slice(1, -1);
+    const builds = readActiveBuildStates({ reportsDirectory: ROOT_DIR }).filter(
+      (entry) => entry.project === projectName
+    );
+    res.writeHead(200, {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-cache, no-store, must-revalidate',
+      Pragma: 'no-cache',
+      Expires: '0',
+    });
+    res.end(renderProjectPageHtml(projectName, builds));
     return;
   }
 
