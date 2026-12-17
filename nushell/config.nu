@@ -21,7 +21,6 @@
 use std/util "path add"
 path add "~/.local/bin"
 path add "~/.bun/bin"
-path add "~/.volta/bin"
 # macOS-only (Homebrew) paths.
 if $nu.os-info.name == "macos" {
   path add "/usr/local/bin"
