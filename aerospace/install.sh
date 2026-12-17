@@ -14,3 +14,9 @@ done
 mkdir -p "$HOME/Library/Application Support/SwiftBar/Plugins"
 ln -nfs "$DIR/swiftbar-plugins/workspace-labels.sh" "$HOME/Library/Application Support/SwiftBar/Plugins/workspace-labels.sh"
 chmod +x "$DIR/swiftbar-plugins/workspace-labels.sh"
+
+if command -v aerospace >/dev/null 2>&1; then
+	aerospace reload-config
+else
+	echo "AeroSpace is not installed, so the config was not reloaded."
+fi

@@ -2,7 +2,7 @@
 set -u
 export PATH=/opt/homebrew/bin:/usr/bin:/bin
 
-SLOTS="1 2 3 4"
+SLOTS="1 2 3 4 5 6 7 8 9"
 ANCHORS="Q W E"
 TEMPORARY_WORKSPACE="task-move"
 LABELS_DIR="$HOME/.cache/aerospace-labels"

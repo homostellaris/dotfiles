@@ -5,7 +5,7 @@ import {
   workspaceTitle,
 } from "./tasks-script";
 
-const SLOT_COUNT = 4;
+const SLOT_COUNT = 9;
 
 export function NewTaskForm() {
   const { tasks, isLoading } = useWorkspaces();
@@ -23,7 +23,7 @@ export function NewTaskForm() {
       }
     >
       {isFull ? (
-        <Form.Description text="All four task slots are full. Close a task first." />
+        <Form.Description text="All nine task slots are full. Close a task first." />
       ) : null}
       <Form.TextField
         id="name"
