@@ -1,0 +1,43 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "aerospace-tasks",
+  "title": "AeroSpace Tasks",
+  "description": "Start, reorder, rename and close the task workspaces 1–4 in AeroSpace.",
+  "icon": "icon.png",
+  "author": "homostellaris",
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "tasks",
+      "title": "Tasks",
+      "subtitle": "AeroSpace",
+      "description": "List the task workspaces in order, then focus, reorder, rename or close them.",
+      "mode": "view"
+    },
+    {
+      "name": "new-task",
+      "title": "New Task",
+      "subtitle": "AeroSpace",
+      "description": "Open the starter layout in the next free task workspace.",
+      "mode": "view"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.99.0",
+    "@raycast/utils": "^1.19.0"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^1.0.11",
+    "@types/node": "^22.10.0",
+    "@types/react": "19.0.10",
+    "eslint": "^8.57.0",
+    "prettier": "^3.3.0",
+    "typescript": "^5.5.0"
+  },
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "lint": "ray lint",
+    "fix-lint": "ray lint --fix"
+  }
+}

@@ -31,6 +31,13 @@ process_workspace() {
 
     local hash_file="$CACHE_DIR/$ws.hash"
     local label_file="$CACHE_DIR/$ws.label"
+    local name_file="$CACHE_DIR/$ws.name"
+
+    if [ -n "$hash_input" ] && [ -s "$name_file" ]; then
+        cp "$name_file" "$label_file.tmp" && mv "$label_file.tmp" "$label_file"
+        rm -f "$hash_file"
+        return 0
+    fi
 
     if [ "$force" != "force" ] && [ -f "$hash_file" ] && [ "$(cat "$hash_file")" = "$hash" ]; then
         return 0
