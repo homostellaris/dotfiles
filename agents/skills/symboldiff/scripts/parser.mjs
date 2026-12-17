@@ -886,6 +886,29 @@ export function diffLines(oldStr, newStr) {
   return [...prefix, ...middleDiff, ...suffix];
 }
 
+/**
+ * Word-level diff of two single-line strings, such as a symbol's old and new signature.
+ * Returns runs of { type: 'context' | 'add' | 'del', text }, adjacent runs of one type merged.
+ */
+export function diffTokens(oldStr, newStr) {
+  const oldTokens = tokenize(oldStr);
+  const newTokens = tokenize(newStr);
+  const runs = [];
+  for (const { type, text } of myersDiff(oldTokens, newTokens)) {
+    const last = runs[runs.length - 1];
+    if (last && last.type === type) {
+      last.text += text;
+    } else {
+      runs.push({ type, text });
+    }
+  }
+  return runs;
+}
+
+function tokenize(str) {
+  return String(str ?? '').match(/\w+|\s+|[^\w\s]/g) ?? [];
+}
+
 function myersDiff(a, b, offset = 0) {
   const n = a.length;
   const m = b.length;

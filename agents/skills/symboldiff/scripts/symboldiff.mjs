@@ -9,7 +9,7 @@ import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import { parseSymbols, diffLines, formatDiffHunks } from './parser.mjs';
+import { parseSymbols, diffLines, diffTokens, formatDiffHunks } from './parser.mjs';
 import { generateHtml } from './html-template.mjs';
 
 function printHelp() {
@@ -345,6 +345,7 @@ function isNoiseFile(filePath) {
             ...newSym,
             status: 'SIGNATURE_MODIFIED',
             oldSignature: oldSym.signature,
+            signatureDiff: diffTokens(oldSym.signature, newSym.signature),
             actualCode: newSym.code || '',
             oldCode: oldSym.code || '',
             hunks
@@ -510,13 +511,16 @@ function isNoiseFile(filePath) {
       else if (sym.status === 'ADDED') statusEmoji = '✨ Added';
       else if (sym.status === 'DELETED') statusEmoji = '🔥 Deleted';
 
-      const sigDetail = sym.status === 'SIGNATURE_MODIFIED' && sym.oldSignature
-        ? `\`${sym.oldSignature}\` ➔ \`${sym.signature}\``
-        : `\`${sym.signature}\``;
-
-      console.log(`| **\`${sym.name}\`** | \`${sym.kind}\` | ${statusEmoji} | ${sigDetail} |`);
+      console.log(`| **\`${sym.name}\`** | \`${sym.kind}\` | ${statusEmoji} | \`${sym.signature}\` |`);
     }
     console.log('');
+    for (const sym of file.symbols.filter(s => s.status === 'SIGNATURE_MODIFIED')) {
+      console.log(`**\`${sym.name}\`** signature:\n`);
+      console.log('```diff');
+      console.log(`- ${sym.oldSignature}`);
+      console.log(`+ ${sym.signature}`);
+      console.log('```\n');
+    }
   }
 }
 

@@ -146,6 +146,7 @@
     function renderApp(options = {}) {
       const route = parseRoute();
       viewContainer.innerHTML = '';
+      markCurrentLayer(route.view);
 
       if (route.view === 'files') {
         renderFilesView();
@@ -164,6 +165,17 @@
       if (options.scrollToTop) {
         window.scrollTo(0, 0);
       }
+    }
+
+    function markCurrentLayer(view) {
+      const layerForView = { files: 'files', file: 'symbols', symbol: 'code' };
+      document.querySelectorAll('.layer-step').forEach(step => {
+        if (step.dataset.layer === layerForView[view]) {
+          step.setAttribute('aria-current', 'step');
+        } else {
+          step.removeAttribute('aria-current');
+        }
+      });
     }
 
     window.addEventListener('hashchange', () => {
@@ -637,7 +649,9 @@
           '</div>' +
           '<div class="sym-row-body">' +
             '<span class="sym-name-text">' + escapeHtml(sym.name) + '</span>' +
-            (symType ? '<span class="sym-type-text">' + escapeHtml(symType) + '</span>' : '') +
+            (sym.signatureDiff
+              ? renderSignatureDiffHtml(sym.signatureDiff)
+              : (symType ? '<span class="sym-type-text">' + escapeHtml(symType) + '</span>' : '')) +
           '</div>';
 
         row.onclick = () => {
@@ -698,8 +712,7 @@
             '<span class="symbol-main-name">' + escapeHtml(sym.name) + '</span>' +
           '</div>' +
           '<span class="sym-line-tag">Line ' + sym.startLine + (sym.endLine && sym.endLine !== sym.startLine ? ' to ' + sym.endLine : '') + '</span>' +
-        '</div>' +
-        (sym.signature ? '<div class="signature-block">' + escapeHtml(sym.signature) + '</div>' : '');
+        '</div>';
       viewContainer.appendChild(headerCard);
 
       // Viewer Card (Tabs for Diff & Actual Code)
@@ -746,6 +759,26 @@
 
       viewerCard.appendChild(contentBox);
       viewContainer.appendChild(viewerCard);
+    }
+
+    function renderSignatureDiffHtml(runs) {
+      return '<div class="sig-diff">' +
+        renderSignatureSideHtml(runs, 'del') +
+        renderSignatureSideHtml(runs, 'add') +
+      '</div>';
+    }
+
+    function renderSignatureSideHtml(runs, side) {
+      const text = runs
+        .filter(run => run.type === 'context' || run.type === side)
+        .map(run => run.type === side
+          ? '<mark class="sig-diff-' + side + '">' + escapeHtml(run.text) + '</mark>'
+          : escapeHtml(run.text))
+        .join('');
+      return '<div class="sig-diff-line ' + side + '">' +
+        '<span class="sig-diff-prefix">' + (side === 'add' ? '+' : '−') + '</span>' +
+        '<code>' + text + '</code>' +
+      '</div>';
     }
 
     // Helper to render unified diff table

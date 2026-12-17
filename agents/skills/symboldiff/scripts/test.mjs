@@ -4,7 +4,7 @@
  */
 
 import assert from 'node:assert';
-import { parseSymbols, hashContent, diffLines, formatDiffHunks } from './parser.mjs';
+import { parseSymbols, hashContent, diffLines, diffTokens, formatDiffHunks } from './parser.mjs';
 import { buildFileTree } from './html-template.mjs';
 
 function runTests() {
@@ -223,6 +223,28 @@ func GlobalHelper(val int) bool {
     assert(hunks[0].header.startsWith('@@'), 'Hunk header should start with @@');
 
     console.log('✅ Test 7 Passed: diffLines and formatDiffHunks generate traditional diff correctly.');
+  }
+
+  // Test 7b: diffTokens marks only the changed words of a signature
+  {
+    const runs = diffTokens(
+      'function copyNameFor(sourceName: string): string',
+      'function copyNameFor(sourceName: string, requestedCopyName: string | null): string'
+    );
+    assert.deepStrictEqual(runs, [
+      { type: 'context', text: 'function copyNameFor(sourceName: string' },
+      { type: 'add', text: ', requestedCopyName: string | null' },
+      { type: 'context', text: '): string' },
+    ]);
+
+    assert.deepStrictEqual(diffTokens('fn(a: number)', 'fn(a: string)'), [
+      { type: 'context', text: 'fn(a: ' },
+      { type: 'del', text: 'number' },
+      { type: 'add', text: 'string' },
+      { type: 'context', text: ')' },
+    ]);
+
+    console.log('✅ Test 7b Passed: diffTokens marks only the changed words.');
   }
 
   // Test 8: Collapsible tree data structure, compaction, and aggregation

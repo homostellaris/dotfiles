@@ -156,6 +156,33 @@ export function generateHtml({ diffData, comparisonTitle, timestamp }) {
     .sym-stat-del { color: var(--color-deleted); }
     .sym-stat-mod { color: var(--color-sig-mod); }
 
+    .layer-steps {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+    .layer-step {
+      color: var(--text-muted);
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .layer-step[aria-current="step"] {
+      color: var(--text-primary);
+      background: var(--bg-card);
+      border-color: var(--border-subtle);
+    }
+    .layer-step-sep {
+      color: var(--text-muted);
+      user-select: none;
+    }
+
     .header-right {
       display: flex;
       align-items: center;
@@ -737,18 +764,30 @@ export function generateHtml({ diffData, comparisonTitle, timestamp }) {
       font-weight: 700;
       color: var(--text-primary);
     }
-    .signature-block {
-      background: var(--bg-primary);
-      border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-      padding: 10px 14px;
+    .sig-diff {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      width: 100%;
       font-family: var(--font-mono);
       font-size: 12px;
-      color: var(--text-secondary);
-      overflow-x: auto;
-      white-space: pre-wrap;
-      word-break: break-all;
+      line-height: 1.5;
     }
+    .sig-diff-line {
+      display: flex;
+      gap: 8px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .sig-diff-line.del { background-color: var(--color-deleted-bg); color: #ffdcd7; }
+    .sig-diff-line.add { background-color: var(--color-added-bg); color: #aff5b4; }
+    .sig-diff-line code { font: inherit; }
+    .sig-diff-prefix { user-select: none; opacity: 0.7; }
+    .sig-diff-del, .sig-diff-add { color: inherit; border-radius: 2px; }
+    .sig-diff-del { background-color: rgba(248, 81, 73, 0.45); text-decoration: line-through; }
+    .sig-diff-add { background-color: rgba(46, 160, 67, 0.45); }
 
     /* Tabs & Viewer Card */
     .viewer-card {
@@ -921,6 +960,7 @@ export function generateHtml({ diffData, comparisonTitle, timestamp }) {
       header { padding: 8px 10px; }
       .brand-link span { font-size: 13px; }
       .target-ref { max-width: 100px; font-size: 10px; padding: 2px 5px; }
+      .layer-step-sep, .layer-step:not([aria-current="step"]) { display: none; }
       .sym-total-tag { display: none; }
       .folder-stats-pill .sym-mod-badge { display: none; }
       .tree-stats-summary { display: none; }
@@ -941,6 +981,14 @@ export function generateHtml({ diffData, comparisonTitle, timestamp }) {
       </a>
       <span class="target-ref" id="targetRef">${escapeHtml(comparisonTitle)}</span>
     </div>
+
+    <ol class="layer-steps" aria-label="Layer">
+      <li class="layer-step" data-layer="files">Files</li>
+      <li class="layer-step-sep" aria-hidden="true">›</li>
+      <li class="layer-step" data-layer="symbols">Symbols</li>
+      <li class="layer-step-sep" aria-hidden="true">›</li>
+      <li class="layer-step" data-layer="code">Code</li>
+    </ol>
 
     <div class="header-right">
       <button class="icon-btn" onclick="toggleHelpModal()" title="Shortcuts (?)">
